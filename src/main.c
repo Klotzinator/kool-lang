@@ -150,7 +150,7 @@ int main(int argc, char* argv[])
             if (func_declared_flag == 1 && func_index != MAX_EXPRESSIONS_PER_FUNC) {
                 switch(toks[i]) {
                     case CONST_DECLARATION:
-                        strtod(token[i]);
+                        symbols.functions[symbols.function_index].vars_passed[func_index++].variable_value = strtod(token[i], &res_tok); /* God I sure hope this works */
                         break;
                     default:
                         break;
