@@ -47,7 +47,7 @@ token_type variable_consolidator(int* token, int token_index, char** token_list,
         case FUNC_VARIABLE_DECLARATION:
             if(symbol->variable_index != MAX_VARIABLES) {
                 symbol->variables[symbol->variable_index].variable_name = strdup(token_list[token_index]);
-                symbol->functions[symbol->variable_index].vars_passed = &symbol->variables[symbol->variable_index];
+                symbol->functions[symbol->variable_index].vars_passed[symbol->variable_index] = symbol->variables[symbol->variable_index];
                 printf("function variable found! [%s]\n", symbol->variables[symbol->variable_index].variable_name);
                 printf("it belongs to function [%s]\n",  symbol->functions[symbol->function_index - 1].function_name);
                 symbol->variable_index++;
